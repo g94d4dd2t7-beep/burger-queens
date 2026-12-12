@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Burger Queens ♡ Freedom Wall</title>
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -33,13 +34,15 @@
 
         <input type="text" id="nickname" placeholder="Your nickname..." maxlength="30" style="display:none;">
 
-        <textarea id="message" placeholder="Write what's on your mind... ♡" maxlength="2000"></textarea>
-        <div class="character-count"><span id="charCount">0</span>/2000</div>
-
-        <div class="photo-upload">
-          <label for="photoInput" class="photo-label">📷 Choose a photo</label>
-          <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp">
-          <p class="photo-hint">JPEG, PNG, or WEBP · Maximum 5 MB</p>
+        <div class="message-composer">
+          <textarea id="message" placeholder="Write what's on your mind... ♡" maxlength="2000"></textarea>
+          <div class="composer-bottom">
+            <div class="photo-upload">
+              <label for="photoInput" class="photo-label">📷 Add photo</label>
+              <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp">
+            </div>
+            <span class="character-count"><span id="charCount">0</span>/2000</span>
+          </div>
           <div id="photoPreviewContainer" class="photo-preview-container" hidden>
             <img id="photoPreview" alt="Selected photo preview">
             <button type="button" id="removePhotoButton" class="remove-photo">✕ Remove photo</button>
@@ -65,6 +68,6 @@
     </main>
   </div>
 
-  <script src="app.js?v=12"></script>
+  <script src="app.js?v=13"></script>
 </body>
 </html>
