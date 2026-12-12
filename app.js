@@ -1,10 +1,12 @@
- // ==========================================
- // BURGER QUEENS - FREEDOM WALL
- // ==========================================
+
+// ==========================================
+// BURGER QUEENS - FREEDOM WALL
+// ==========================================
 
 const SUPABASE_URL = "https://illpkivtycpwpgwjmpxd.supabase.co";
-
 const SUPABASE_KEY = "sb_publishable_BAAHvw1QzACvmaFm9YrP-w_EftJLAf5";
+const BUCKET_NAME = "post-photos";
+const MAX_FILE_SIZE = 5 * 1024 * 1024;
 
 const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
@@ -12,6 +14,7 @@ const supabaseClient = window.supabase.createClient(
 );
 
 // ELEMENTS
+
 const messageInput = document.getElementById("message");
 const nicknameInput = document.getElementById("nickname");
 const postsContainer = document.getElementById("postsContainer");
@@ -19,7 +22,16 @@ const postButton = document.getElementById("postButton");
 const charCount = document.getElementById("charCount");
 const searchInput = document.getElementById("searchInput");
 
-// ESCAPE HTML FOR SAFE DISPLAY
+const photoInput = document.getElementById("photoInput");
+const photoPreview = document.getElementById("photoPreview");
+const photoPreviewContainer = document.getElementById("photoPreviewContainer");
+const removePhotoButton = document.getElementById("removePhotoButton");
+
+let selectedPhoto = null;
+let previewURL = null;
+
+// ESCAPE HTML
+
 function escapeHTML(value) {
     return String(value).replace(/[&<>"']/g, char => ({
         "&": "&amp;",
@@ -31,22 +43,109 @@ function escapeHTML(value) {
 }
 
 // ANONYMOUS OR NICKNAME OPTION
+
 document.querySelectorAll('input[name="postType"]').forEach(option => {
     option.addEventListener("change", () => {
-        const isNickname = option.checked && option.value === "nickname";
-
         if (option.checked) {
-            nicknameInput.style.display = isNickname ? "block" : "none";
+            nicknameInput.style.display =
+                option.value === "nickname" ? "block" : "none";
         }
     });
 });
 
 // CHARACTER COUNTER
+
 messageInput.addEventListener("input", () => {
     charCount.textContent = messageInput.value.length;
 });
 
+// PHOTO PREVIEW
+
+photoInput.addEventListener("change", () => {
+    const file = photoInput.files[0];
+
+    if (!file) return;
+
+    const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+        alert("Please choose a JPEG, PNG, or WEBP image.");
+        photoInput.value = "";
+        return;
+    }
+
+    if (file.size > MAX_FILE_SIZE) {
+        alert("Your photo must be 5 MB or smaller.");
+        photoInput.value = "";
+        return;
+    }
+
+    selectedPhoto = file;
+
+    if (previewURL) {
+        URL.revokeObjectURL(previewURL);
+    }
+
+    previewURL = URL.createObjectURL(file);
+    photoPreview.src = previewURL;
+    photoPreviewContainer.hidden = false;
+});
+
+// REMOVE PHOTO
+
+function clearPhoto() {
+    selectedPhoto = null;
+    photoInput.value = "";
+    photoPreview.src = "";
+    photoPreviewContainer.hidden = true;
+
+    if (previewURL) {
+        URL.revokeObjectURL(previewURL);
+        previewURL = null;
+    }
+}
+
+removePhotoButton.addEventListener("click", clearPhoto);
+
+// UPLOAD PHOTO
+
+async function uploadPhoto(file) {
+    const extension = file.type === "image/jpeg"
+        ? "jpg"
+        : file.type === "image/png"
+            ? "png"
+            : "webp";
+
+    const uniqueName =
+        Date.now() + "-" +
+        Math.random().toString(36).substring(2, 12) +
+        "." + extension;
+
+    const { data, error } = await supabaseClient
+        .storage
+        .from(BUCKET_NAME)
+        .upload(uniqueName, file, {
+            cacheControl: "3600",
+            upsert: false,
+            contentType: file.type
+        });
+
+    if (error) throw error;
+
+    const { data: publicData } = supabaseClient
+        .storage
+        .from(BUCKET_NAME)
+        .getPublicUrl(data.path);
+
+    return publicData.publicUrl;
+}
+
 // CREATE POST
+
 async function createPost() {
     const message = messageInput.value.trim();
 
@@ -58,8 +157,10 @@ async function createPost() {
         ? nicknameInput.value.trim()
         : "Anonymous";
 
-    if (!message) {
-        alert("Please write something first! ♡");
+    // REQUIRE AT LEAST A MESSAGE OR A PHOTO
+
+    if (!message && !selectedPhoto) {
+        alert("Please write something or choose a photo first! ♡");
         return;
     }
 
@@ -68,35 +169,66 @@ async function createPost() {
         return;
     }
 
+    if (selectedPhoto && selectedPhoto.size > MAX_FILE_SIZE) {
+        alert("Your photo must be 5 MB or smaller.");
+        return;
+    }
+
     postButton.disabled = true;
-    postButton.textContent = "POSTING... ♡";
 
-    const { error } = await supabaseClient
-        .from("freedom_wall")
-        .insert([{
-            nickname: nickname,
-            message: message
-        }]);
+    try {
+        let photoURL = null;
 
-    if (error) {
-        console.error(error);
-        alert("Something went wrong while posting. Please try again!");
-    } else {
+        if (selectedPhoto) {
+            postButton.textContent = "UPLOADING PHOTO... ♡";
+            photoURL = await uploadPhoto(selectedPhoto);
+        }
+
+        postButton.textContent = "PUBLISHING POST... ♡";
+
+        const { error } = await supabaseClient
+            .from("freedom_wall")
+            .insert([{
+                nickname: nickname,
+                message: message,
+                photo_url: photoURL
+            }]);
+
+        if (error) throw error;
+
         messageInput.value = "";
         nicknameInput.value = "";
         charCount.textContent = "0";
         searchInput.value = "";
 
+        document.querySelector(
+            'input[name="postType"][value="anonymous"]'
+        ).checked = true;
+
+        nicknameInput.style.display = "none";
+
+        clearPhoto();
+
         alert("Your post has been shared! ♡");
 
         await loadPosts();
-    }
 
-    postButton.disabled = false;
-    postButton.textContent = "POST TO FREEDOM WALL ♡";
+    } catch (error) {
+        console.error("Posting error:", error);
+
+        alert(
+            "Something went wrong while posting. Please try again. " +
+            (error.message || "")
+        );
+
+    } finally {
+        postButton.disabled = false;
+        postButton.textContent = "POST TO FREEDOM WALL ♡";
+    }
 }
 
 // FORMAT DATE
+
 function formatDate(date) {
     return new Date(date).toLocaleString("en-PH", {
         timeZone: "Asia/Manila",
@@ -110,6 +242,7 @@ function formatDate(date) {
 }
 
 // DISPLAY POSTS
+
 function displayPosts(posts) {
     if (!posts || posts.length === 0) {
         postsContainer.innerHTML = `
@@ -124,16 +257,33 @@ function displayPosts(posts) {
     postsContainer.innerHTML = posts.map(post => `
         <article class="post-card">
             <h3>${escapeHTML(post.nickname || "Anonymous")}</h3>
-            <p class="post-message">${escapeHTML(post.message)}</p>
+
+            ${post.message
+                ? `<p class="post-message">${escapeHTML(post.message)}</p>`
+                : ""
+            }
+
+            ${post.photo_url
+                ? `<img
+                    class="post-photo"
+                    src="${escapeHTML(post.photo_url)}"
+                    alt="Photo uploaded with this post"
+                    loading="lazy"
+                >`
+                : ""
+            }
+
             <span class="post-date">
                 ${escapeHTML(formatDate(post.created_at))}
             </span>
+
             <span class="post-decoration">✿</span>
         </article>
     `).join("");
 }
 
 // LOAD ALL POSTS
+
 async function loadPosts() {
     postsContainer.innerHTML = `
         <p class="loading">Gathering little thoughts... ♡</p>
@@ -146,6 +296,7 @@ async function loadPosts() {
 
     if (error) {
         console.error(error);
+
         postsContainer.innerHTML = `
             <p class="error">Could not load posts. Please try again.</p>
         `;
@@ -156,6 +307,7 @@ async function loadPosts() {
 }
 
 // SEARCH POSTS
+
 async function searchPosts() {
     const keyword = searchInput.value.trim();
 
@@ -176,6 +328,7 @@ async function searchPosts() {
 
     if (error) {
         console.error(error);
+
         postsContainer.innerHTML = `
             <p class="error">Search failed. Please try again.</p>
         `;
@@ -186,6 +339,7 @@ async function searchPosts() {
 }
 
 // SEARCH WITH ENTER KEY
+
 searchInput.addEventListener("keydown", event => {
     if (event.key === "Enter") {
         searchPosts();
@@ -193,6 +347,7 @@ searchInput.addEventListener("keydown", event => {
 });
 
 // INITIALIZE WEBSITE
+
 loadPosts();
 
 console.log("Burger Queens Freedom Wall is ready! ♡");
