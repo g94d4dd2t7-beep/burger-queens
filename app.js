@@ -26,6 +26,7 @@ const photoInput = document.getElementById("photoInput");
 const photoPreview = document.getElementById("photoPreview");
 const photoPreviewContainer = document.getElementById("photoPreviewContainer");
 const removePhotoButton = document.getElementById("removePhotoButton");
+const messageComposer = document.getElementById("messageComposer");
 
 let selectedPhoto = null;
 let previewURL = null;
@@ -61,9 +62,7 @@ messageInput.addEventListener("input", () => {
 
 // PHOTO PREVIEW
 
-photoInput.addEventListener("change", () => {
-    const file = photoInput.files[0];
-
+function handlePhotoFile(file) {
     if (!file) return;
 
     const allowedTypes = [
@@ -74,13 +73,11 @@ photoInput.addEventListener("change", () => {
 
     if (!allowedTypes.includes(file.type)) {
         alert("Please choose a JPEG, PNG, or WEBP image.");
-        photoInput.value = "";
         return;
     }
 
     if (file.size > MAX_FILE_SIZE) {
         alert("Your photo must be 5 MB or smaller.");
-        photoInput.value = "";
         return;
     }
 
@@ -93,6 +90,36 @@ photoInput.addEventListener("change", () => {
     previewURL = URL.createObjectURL(file);
     photoPreview.src = previewURL;
     photoPreviewContainer.hidden = false;
+}
+
+// SELECT PHOTO USING THE + BUTTON
+
+photoInput.addEventListener("change", () => {
+    handlePhotoFile(photoInput.files[0]);
+});
+
+// DRAG AND DROP PHOTO INTO THE COMPOSER
+
+["dragenter", "dragover"].forEach(eventName => {
+    messageComposer.addEventListener(eventName, event => {
+        event.preventDefault();
+        messageComposer.classList.add("drag-over");
+    });
+});
+
+["dragleave", "drop"].forEach(eventName => {
+    messageComposer.addEventListener(eventName, event => {
+        event.preventDefault();
+        messageComposer.classList.remove("drag-over");
+    });
+});
+
+messageComposer.addEventListener("drop", event => {
+    const file = event.dataTransfer.files[0];
+
+    if (file) {
+        handlePhotoFile(file);
+    }
 });
 
 // REMOVE PHOTO
@@ -156,8 +183,6 @@ async function createPost() {
     const nickname = selectedType === "nickname"
         ? nicknameInput.value.trim()
         : "Anonymous";
-
-    // REQUIRE AT LEAST A MESSAGE OR A PHOTO
 
     if (!message && !selectedPhoto) {
         alert("Please write something or choose a photo first! ♡");
