@@ -195,4 +195,4 @@ searchInput.addEventListener("keydown", event => {
 // INITIALIZE WEBSITE
 loadPosts();
 
-console.log("Burger Queens Freedom Wall is ready! ♡")
+console.log("Burger Queens Freedom Wall is ready! ♡");
