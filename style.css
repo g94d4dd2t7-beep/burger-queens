@@ -1,3 +1,6 @@
+/* =====================================
+   BURGER QUEENS - PASTEL RAINBOW THEME
+   ===================================== */
 
 * {
     margin: 0;
@@ -41,7 +44,7 @@ body {
     margin: auto;
 }
 
-/* HEADER - ROUNDED RAINBOW FRAME */
+/* HEADER - ROUNDED RAINBOW BORDER */
 
 .header {
     background:
@@ -62,6 +65,7 @@ body {
     text-align: center;
     margin-bottom: 35px;
     box-shadow: 0 7px 20px #9b9b9b25;
+    overflow: hidden;
 }
 
 .decoration {
@@ -150,7 +154,7 @@ h2 {
     accent-color: var(--yellow);
 }
 
-/* INPUTS */
+/* TEXT INPUTS */
 
 textarea,
 input[type="text"] {
@@ -220,7 +224,7 @@ button:hover {
     filter: brightness(.94);
 }
 
-/* POST BUTTON - BLUE */
+/* POST BUTTON */
 
 #postButton {
     width: 100%;
@@ -228,7 +232,7 @@ button:hover {
     background: var(--blue);
 }
 
-/* DIVIDER - RAINBOW */
+/* DIVIDER */
 
 .divider {
     text-align: center;
@@ -237,7 +241,7 @@ button:hover {
     color: var(--violet);
 }
 
-/* SEARCH - VIOLET */
+/* SEARCH */
 
 .search-container {
     display: flex;
@@ -256,7 +260,7 @@ button:hover {
     padding: 15px 20px;
 }
 
-/* SHOW ALL - RED */
+/* SHOW ALL BUTTON */
 
 .show-all {
     width: 100%;
@@ -264,7 +268,7 @@ button:hover {
     margin-bottom: 20px;
 }
 
-/* POST CARDS - ALTERNATING RAINBOW */
+/* COMMUNITY POST CARDS */
 
 .post-card {
     position: relative;
@@ -341,6 +345,8 @@ button:hover {
     color: var(--violet);
 }
 
+/* POST MESSAGE */
+
 .post-message {
     font-size: 16px;
     line-height: 1.7;
@@ -363,7 +369,7 @@ button:hover {
     font-size: 21px;
 }
 
-/* EMPTY / LOADING */
+/* LOADING AND EMPTY STATES */
 
 .empty-posts,
 .loading,
@@ -394,13 +400,14 @@ button:hover {
         opacity: 0;
         transform: translateY(10px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-/* MOBILE */
+/* MOBILE RESPONSIVENESS */
 
 @media (max-width: 500px) {
     body {
@@ -413,6 +420,7 @@ button:hover {
 
     .header {
         padding: 27px 15px;
+        border-radius: 28px;
     }
 
     h2 {
