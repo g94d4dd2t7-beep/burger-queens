@@ -1,3 +1,4 @@
+
 * {
     margin: 0;
     padding: 0;
@@ -21,7 +22,6 @@ body {
     min-height: 100vh;
     padding: 25px 0;
     color: var(--dark);
-
     background: linear-gradient(
         135deg,
         #f5dede,
@@ -41,22 +41,23 @@ body {
     margin: auto;
 }
 
-/* HEADER */
+/* HEADER - ROUNDED RAINBOW FRAME */
 
 .header {
-    background: var(--cream);
+    background:
+        linear-gradient(var(--cream), var(--cream)) padding-box,
+        linear-gradient(
+            90deg,
+            var(--red),
+            var(--orange),
+            var(--yellow),
+            var(--green),
+            var(--blue),
+            var(--indigo),
+            var(--violet)
+        ) border-box;
     border: 3px solid transparent;
-    border-image: linear-gradient(
-        90deg,
-        var(--red),
-        var(--orange),
-        var(--yellow),
-        var(--green),
-        var(--blue),
-        var(--indigo),
-        var(--violet)
-    ) 1;
-    border-radius: 25px;
+    border-radius: 30px;
     padding: 35px 20px;
     text-align: center;
     margin-bottom: 35px;
