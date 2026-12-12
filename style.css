@@ -1,7 +1,3 @@
-/* ==========================================
-   BURGER QUEENS - CUTE FREEDOM WALL
-========================================== */
-
 * {
     margin: 0;
     padding: 0;
@@ -9,24 +5,34 @@
 }
 
 :root {
-    --mint: #edf7ee;
-    --cream: #fffdf5;
-    --sage: #8caf91;
-    --green: #397653;
-    --dark: #345443;
-    --pink: #f6dce1;
-    --white: #ffffff;
+    --red: #C97979;
+    --orange: #D59A70;
+    --yellow: #D3C078;
+    --green: #8CAF91;
+    --blue: #80A9C0;
+    --indigo: #8588B2;
+    --violet: #AC8DBA;
+    --dark: #46564C;
+    --cream: #FFFDF6;
 }
 
 body {
     font-family: 'Nunito', sans-serif;
-    background-color: var(--mint);
-    background-image:
-        radial-gradient(#ffffff 1.5px, transparent 1.5px);
-    background-size: 24px 24px;
-    color: var(--dark);
     min-height: 100vh;
     padding: 25px 0;
+    color: var(--dark);
+
+    background: linear-gradient(
+        135deg,
+        #f5dede,
+        #f8e5d6,
+        #f8f0d5,
+        #e2efe1,
+        #dcebf2,
+        #e2e2f2,
+        #eee1f2
+    );
+    background-attachment: fixed;
 }
 
 .container {
@@ -39,51 +45,68 @@ body {
 
 .header {
     background: var(--cream);
-    border: 2px solid #d9e9d8;
-    border-radius: 28px;
+    border: 3px solid transparent;
+    border-image: linear-gradient(
+        90deg,
+        var(--red),
+        var(--orange),
+        var(--yellow),
+        var(--green),
+        var(--blue),
+        var(--indigo),
+        var(--violet)
+    ) 1;
+    border-radius: 25px;
     padding: 35px 20px;
     text-align: center;
     margin-bottom: 35px;
-    box-shadow: 0 6px 15px rgba(75, 112, 78, 0.08);
-    position: relative;
+    box-shadow: 0 7px 20px #9b9b9b25;
 }
 
 .decoration {
-    color: var(--sage);
-    font-size: 22px;
+    font-size: 25px;
     letter-spacing: 10px;
-    margin-bottom: 10px;
+    color: var(--red);
+    margin-bottom: 12px;
 }
 
 .header h1 {
-    font-size: clamp(32px, 7vw, 48px);
-    color: var(--green);
+    font-size: clamp(30px, 7vw, 48px);
     font-weight: 900;
-}
-
-.header p {
-    font-size: 16px;
-    color: #829b83;
-    margin-top: 5px;
+    background: linear-gradient(
+        90deg,
+        var(--red),
+        var(--orange),
+        var(--yellow),
+        var(--green),
+        var(--blue),
+        var(--indigo),
+        var(--violet)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
 .header-flower {
-    margin-top: 17px;
+    margin-top: 18px;
     font-size: 23px;
 }
 
-/* SECTIONS */
-
-.create-section,
-.community-section {
-    margin-bottom: 30px;
-}
+/* HEADINGS */
 
 h2 {
     font-size: 27px;
-    color: var(--green);
     font-weight: 900;
     margin-bottom: 22px;
+}
+
+.create-section h2 {
+    color: var(--red);
+}
+
+.community-section h2 {
+    color: var(--indigo);
 }
 
 /* POST OPTIONS */
@@ -91,7 +114,7 @@ h2 {
 .post-options {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 15px;
     margin-bottom: 20px;
 }
 
@@ -104,34 +127,52 @@ h2 {
     cursor: pointer;
 }
 
+.post-options label:nth-child(1) {
+    color: var(--orange);
+}
+
+.post-options label:nth-child(2) {
+    color: #a8954e;
+}
+
 .post-options input {
-    accent-color: var(--green);
     width: 20px;
     height: 20px;
+    cursor: pointer;
+}
+
+.post-options label:nth-child(1) input {
+    accent-color: var(--orange);
+}
+
+.post-options label:nth-child(2) input {
+    accent-color: var(--yellow);
 }
 
 /* INPUTS */
 
 textarea,
-input[type="text"],
-#searchInput {
+input[type="text"] {
     width: 100%;
-    border: 2px solid #d9e8d9;
+    border: 2px solid var(--green);
     border-radius: 18px;
-    background: var(--white);
+    background: var(--cream);
     padding: 18px;
     font-family: inherit;
     font-size: 16px;
     color: var(--dark);
     outline: none;
-    transition: 0.2s;
+    transition: .2s;
 }
 
-textarea:focus,
-input[type="text"]:focus,
-#searchInput:focus {
-    border-color: var(--sage);
-    box-shadow: 0 0 0 3px rgba(140, 175, 145, 0.15);
+textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 4px #80A9C033;
+}
+
+input[type="text"]:focus {
+    border-color: var(--violet);
+    box-shadow: 0 0 0 4px #AC8DBA33;
 }
 
 textarea {
@@ -141,17 +182,18 @@ textarea {
 
 textarea::placeholder,
 input::placeholder {
-    color: #a6b3a6;
+    color: #A49F9B;
 }
 
 #nickname {
     margin-bottom: 15px;
+    border-color: var(--yellow);
 }
 
 .character-count {
     text-align: right;
     font-size: 12px;
-    color: #91a591;
+    color: var(--green);
     margin: 5px 5px 15px;
 }
 
@@ -160,43 +202,41 @@ input::placeholder {
 button {
     border: none;
     border-radius: 16px;
-    background: var(--green);
     color: white;
     font-family: inherit;
     font-size: 16px;
     font-weight: 900;
     padding: 17px 22px;
     cursor: pointer;
-    transition: 0.2s ease;
+    transition: .2s ease;
 }
 
 button:active {
-    transform: scale(0.98);
+    transform: scale(.98);
 }
 
 button:hover {
-    background: #2d6245;
+    filter: brightness(.94);
 }
+
+/* POST BUTTON - BLUE */
 
 #postButton {
     width: 100%;
     padding: 20px;
-    letter-spacing: 0.5px;
+    background: var(--blue);
 }
 
-button:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-}
+/* DIVIDER - RAINBOW */
 
 .divider {
-    color: var(--sage);
     text-align: center;
-    font-size: 14px;
+    font-size: 15px;
     margin: 35px 0;
+    color: var(--violet);
 }
 
-/* SEARCH */
+/* SEARCH - VIOLET */
 
 .search-container {
     display: flex;
@@ -207,40 +247,97 @@ button:disabled {
 .search-container input {
     min-width: 0;
     flex: 1;
+    border-color: var(--indigo);
 }
 
 .search-container button {
+    background: var(--violet);
     padding: 15px 20px;
 }
 
+/* SHOW ALL - RED */
+
 .show-all {
     width: 100%;
-    background: #8b9d89;
+    background: var(--red);
     margin-bottom: 20px;
 }
 
-.show-all:hover {
-    background: #718771;
-}
-
-/* POST CARDS */
+/* POST CARDS - ALTERNATING RAINBOW */
 
 .post-card {
     position: relative;
     background: var(--cream);
-    border: 1.5px solid #e2ebdc;
+    border: 2px solid var(--red);
     border-radius: 22px;
     padding: 23px;
     margin-bottom: 16px;
-    box-shadow: 0 5px 12px rgba(70, 110, 72, 0.06);
-    animation: appear 0.35s ease;
+    box-shadow: 0 5px 12px #77777712;
+    animation: appear .35s ease;
 }
+
+.post-card:nth-child(7n + 1) {
+    border-color: var(--red);
+}
+
+.post-card:nth-child(7n + 2) {
+    border-color: var(--orange);
+}
+
+.post-card:nth-child(7n + 3) {
+    border-color: var(--yellow);
+}
+
+.post-card:nth-child(7n + 4) {
+    border-color: var(--green);
+}
+
+.post-card:nth-child(7n + 5) {
+    border-color: var(--blue);
+}
+
+.post-card:nth-child(7n + 6) {
+    border-color: var(--indigo);
+}
+
+.post-card:nth-child(7n + 7) {
+    border-color: var(--violet);
+}
+
+/* POST NAMES */
 
 .post-card h3 {
     font-size: 20px;
-    color: var(--green);
     font-weight: 900;
     margin-bottom: 15px;
+}
+
+.post-card:nth-child(7n + 1) h3 {
+    color: var(--red);
+}
+
+.post-card:nth-child(7n + 2) h3 {
+    color: var(--orange);
+}
+
+.post-card:nth-child(7n + 3) h3 {
+    color: #a8954e;
+}
+
+.post-card:nth-child(7n + 4) h3 {
+    color: var(--green);
+}
+
+.post-card:nth-child(7n + 5) h3 {
+    color: var(--blue);
+}
+
+.post-card:nth-child(7n + 6) h3 {
+    color: var(--indigo);
+}
+
+.post-card:nth-child(7n + 7) h3 {
+    color: var(--violet);
 }
 
 .post-message {
@@ -248,42 +345,45 @@ button:disabled {
     line-height: 1.7;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
-    color: #405b49;
+    color: var(--dark);
     margin-bottom: 18px;
 }
 
 .post-date {
     font-size: 12px;
-    color: #94a194;
+    color: #92958E;
 }
 
 .post-decoration {
     position: absolute;
     right: 20px;
     top: 18px;
-    color: #d5b8a7;
+    color: var(--violet);
     font-size: 21px;
 }
+
+/* EMPTY / LOADING */
 
 .empty-posts,
 .loading,
 .error {
     text-align: center;
     padding: 35px 15px;
-    color: #849984;
     background: var(--cream);
     border-radius: 20px;
     margin-bottom: 15px;
 }
 
-/* FOOTER */
+.empty-posts {
+    color: var(--violet);
+}
 
-footer {
-    text-align: center;
-    color: #91a691;
-    font-size: 13px;
-    padding: 35px 10px;
-    line-height: 2;
+.loading {
+    color: var(--blue);
+}
+
+.error {
+    color: var(--red);
 }
 
 /* ANIMATION */
